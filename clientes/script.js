@@ -1,85 +1,194 @@
-// FUNÇÃO DE COMPRA
-
+// COMPRA DE PRODUTOS
 function comprar(produto) {
 
-  // SALVA O PRODUTO
   localStorage.setItem(
     "produtoSelecionado",
     produto
   );
 
-  // REDIRECIONA
-  window.location.href = "compra.html";
+  window.location.href =
+    "compra.html";
 }
 
+// CARREGA PRODUTO NA COMPRA
+const campoProduto =
+  document.getElementById("produto");
 
-// CARREGAR PRODUTO NA TELA DE COMPRA
+if (campoProduto) {
 
-if (document.getElementById("produto")) {
-
-  document.getElementById("produto").value =
-    localStorage.getItem("produtoSelecionado");
+  campoProduto.value =
+    localStorage.getItem("produtoSelecionado") || "";
 }
 
-
-// SALVAR PEDIDO
-
+// FORMULÁRIO DE COMPRA
 const form =
   document.getElementById("formCompra");
 
 if (form) {
 
-  form.addEventListener("submit", function(e) {
+  form.addEventListener("submit", function (e) {
 
     e.preventDefault();
 
+    const nome =
+      document.getElementById("nome");
+
+    const telefone =
+      document.getElementById("telefone");
+
+    const endereco =
+      document.getElementById("endereco");
+
+    const produto =
+      document.getElementById("produto");
+
+    const mensagem =
+      document.getElementById("mensagem");
+
+    // Limpa estilos anteriores
+    nome.classList.remove(
+      "campo-erro",
+      "campo-sucesso"
+    );
+
+    telefone.classList.remove(
+      "campo-erro",
+      "campo-sucesso"
+    );
+
+    endereco.classList.remove(
+      "campo-erro",
+      "campo-sucesso"
+    );
+
+    mensagem.innerHTML = "";
+
+
+    // VALIDAÇÃO NOME
+
+    if (nome.value.trim() === "") {
+
+      nome.classList.add(
+        "campo-erro"
+      );
+
+      mensagem.innerHTML =
+        '<p class="mensagem-erro">Campo Nome é obrigatório.</p>';
+
+      nome.focus();
+
+      return;
+    }
+
+
+    // VALIDAÇÃO TELEFONE
+
+    if (telefone.value.trim() === "") {
+
+      telefone.classList.add(
+        "campo-erro"
+      );
+
+      mensagem.innerHTML =
+        '<p class="mensagem-erro">Campo Telefone é obrigatório.</p>';
+
+      telefone.focus();
+
+      return;
+    }
+
+
+  
+    // VALIDAÇÃO ENDEREÇO
+  
+
+    if (endereco.value.trim() === "") {
+
+      endereco.classList.add(
+        "campo-erro"
+      );
+
+      mensagem.innerHTML =
+        '<p class="mensagem-erro">Campo Endereço é obrigatório.</p>';
+
+      endereco.focus();
+
+      return;
+    }
+
+  
+    // CAMPOS VÁLIDOS
+
+    nome.classList.add(
+      "campo-sucesso"
+    );
+
+    telefone.classList.add(
+      "campo-sucesso"
+    );
+
+    endereco.classList.add(
+      "campo-sucesso"
+    );
+
+
     // OBJETO PEDIDO
+
     const pedido = {
 
-      nome:
-        document.getElementById("nome").value,
+      nome: nome.value,
 
-      telefone:
-        document.getElementById("telefone").value,
+      telefone: telefone.value,
 
-      endereco:
-        document.getElementById("endereco").value,
+      endereco: endereco.value,
 
-      produto:
-        document.getElementById("produto").value,
+      produto: produto.value,
 
       status: "Pendente"
     };
 
-    // PEGA PEDIDOS
-    let pedidos =
-      JSON.parse(localStorage.getItem("pedidos"))
-      || [];
 
-    // ADICIONA PEDIDO
+    // SALVA PEDIDO
+
+    let pedidos =
+      JSON.parse(
+        localStorage.getItem("pedidos")
+      ) || [];
+
     pedidos.push(pedido);
 
-    // SALVA
     localStorage.setItem(
       "pedidos",
       JSON.stringify(pedidos)
     );
 
-    alert("Pedido realizado com sucesso!");
+  
+    // MENSAGEM DE SUCESSO
+
+    mensagem.innerHTML =
+      '<p class="mensagem-sucesso">Pedido realizado com sucesso!</p>';
+
 
     // REDIRECIONA
-    window.location.href = "index.html";
+  
+    setTimeout(() => {
+
+      window.location.href =
+        "index.html";
+
+    }, 1500);
+
   });
+
 }
 
-
 // DASHBOARD
-
 function atualizarDashboard() {
 
   const pedidos =
-    JSON.parse(localStorage.getItem("pedidos"))
-    || [];
+    JSON.parse(
+      localStorage.getItem("pedidos")
+    ) || [];
 
   let rota = 0;
   let pendente = 0;
@@ -101,9 +210,9 @@ function atualizarDashboard() {
 
       entregue++;
     }
+
   });
 
-  // ATUALIZA HTML
   if (document.getElementById("rota")) {
 
     document.getElementById("rota").innerText =
@@ -114,40 +223,43 @@ function atualizarDashboard() {
 
     document.getElementById("entregue").innerText =
       entregue;
+
   }
+
 }
 
 atualizarDashboard();
 
-
 // PESQUISA DE PRODUTOS
-
 function filtrarProdutos() {
 
-  // TEXTO PESQUISADO
   const pesquisa =
     document.getElementById("pesquisa")
-    .value
-    .toLowerCase();
+      .value
+      .toLowerCase();
 
-  // TODOS OS PRODUTOS
   const produtos =
     document.querySelectorAll(".produto");
 
   produtos.forEach(produto => {
 
-    // TEXTO DO PRODUTO
     const nomeProduto =
       produto.innerText.toLowerCase();
 
-    // FILTRO
-    if (nomeProduto.includes(pesquisa)) {
+    if (
+      nomeProduto.includes(pesquisa)
+    ) {
 
-      produto.style.display = "block";
+      produto.style.display =
+        "block";
 
     } else {
 
-      produto.style.display = "none";
+      produto.style.display =
+        "none";
+
     }
+
   });
+
 }

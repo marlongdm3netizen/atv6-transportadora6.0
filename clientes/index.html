@@ -5,14 +5,12 @@
 
   <meta charset="UTF-8">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Transportadora GDM</title>
 
   <!-- BOOTSTRAP -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
@@ -26,22 +24,36 @@
 
     <div class="container">
 
-      <a class="navbar-brand fw-bold"
-         href="#">
+      <a class="navbar-brand fw-bold" href="#">
 
         Transportadora GDM
 
       </a>
 
       <!-- PESQUISA -->
-      <form class="d-flex w-50">
+        <form class="d-flex w-50">
 
-        <input
-          class="form-control"
-          type="search"
-          placeholder="Buscar produtos..."
-          id="pesquisa"
-          onkeyup="filtrarProdutos()">
+          <input class="form-control" type="search" placeholder="Buscar produtos..." id="pesquisa"
+            onkeyup="filtrarProdutos()">
+
+        </form>
+
+        <div>
+
+          <a href="index.html" class="btn btn-outline-dark me-2">
+
+            Loja
+
+          </a>
+
+          <a href="../transportadora/painel.html" class="btn btn-dark">
+
+            Painel
+
+          </a>
+
+        </div>
+
 
       </form>
 
@@ -109,9 +121,8 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/rtx5090.jpg"
-               class="card-img-top">
-
+          <img src="imagens/rtx5090.jpg" alt="Placa de vídeo RTX 5090" class="card-img-top">
+          
           <div class="card-body">
 
             <span class="badge bg-success mb-2">
@@ -126,9 +137,7 @@
               R$ 3,50
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('RTX 5090')">
+            <button class="btn btn-primary w-100" onclick="comprar('RTX 5090')">
 
               Comprar
 
@@ -145,8 +154,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/gtx1050ti.jpg"
-               class="card-img-top">
+          <img src="imagens/gtx1050ti.jpg" alt="Placa de vídeo GTX 1050 Ti" class="card-img-top">
 
           <div class="card-body">
 
@@ -162,9 +170,7 @@
               R$ 1.049
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('GTX 1050 Ti')">
+            <button class="btn btn-primary w-100" onclick="comprar('GTX 1050 Ti')">
 
               Comprar
 
@@ -181,8 +187,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/pentium.jpg"
-               class="card-img-top">
+          <img src="imagens/pentium.jpg" alt="Processador Intel Pentium G4560" class="card-img-top">
 
           <div class="card-body">
 
@@ -194,9 +199,7 @@
               R$ 700
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Intel Pentium G4560')">
+            <button class="btn btn-primary w-100" onclick="comprar('Intel Pentium G4560')">
 
               Comprar
 
@@ -213,8 +216,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/ryzen9.jpg"
-               class="card-img-top">
+          <img src="imagens/ryzen9.jpg" alt="Processador Ryzen 9 9950X3D" class="card-img-top">
 
           <div class="card-body">
 
@@ -230,9 +232,7 @@
               R$ 5.999
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Ryzen 9 9950X3D')">
+            <button class="btn btn-primary w-100" onclick="comprar('Ryzen 9 9950X3D')">
 
               Comprar
 
@@ -249,8 +249,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/a520m.jpg"
-               class="card-img-top">
+          <img src="imagens/a520m.jpg" alt="Placa-mãe Gigabyte A520M-K V2" class="card-img-top">
 
           <div class="card-body">
 
@@ -262,9 +261,7 @@
               R$ 349
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Gigabyte A520M-K V2')">
+            <button class="btn btn-primary w-100" onclick="comprar('Gigabyte A520M-K V2')">
 
               Comprar
 
@@ -281,8 +278,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/monitorlg.jpg"
-               class="card-img-top">
+          <img src="imagens/monitorlg.jpg" alt="Monitor LG 144Hz" class="card-img-top">
 
           <div class="card-body">
 
@@ -298,9 +294,7 @@
               R$ 1.200
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Monitor LG 144Hz')">
+            <button class="btn btn-primary w-100" onclick="comprar('Monitor LG 144Hz')">
 
               Comprar
 
@@ -317,8 +311,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/cadeira.jpg"
-               class="card-img-top">
+          <img src="imagens/cadeira.jpg" alt="Cadeira Gamer Python Fly" class="card-img-top">
 
           <div class="card-body">
 
@@ -330,9 +323,7 @@
               R$ 950
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Cadeira Python Fly')">
+            <button class="btn btn-primary w-100" onclick="comprar('Cadeira Python Fly')">
 
               Comprar
 
@@ -349,8 +340,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/monster.jpg"
-               class="card-img-top">
+          <img src="imagens/monster.jpg" alt="Pack Monster" class="card-img-top">
 
           <div class="card-body">
 
@@ -366,9 +356,7 @@
               R$ 49
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Pack Monster')">
+            <button class="btn btn-primary w-100" onclick="comprar('Pack Monster')">
 
               Comprar
 
@@ -385,8 +373,7 @@
 
         <div class="card product-card shadow-sm">
 
-          <img src="imagens/xbox.jpg"
-               class="card-img-top">
+          <img src="imagens/xbox.jpg" alt="Console Xbox Series X" class="card-img-top">
 
           <div class="card-body">
 
@@ -402,9 +389,7 @@
               R$ 3.599
             </p>
 
-            <button
-              class="btn btn-primary w-100"
-              onclick="comprar('Xbox Series X')">
+            <button class="btn btn-primary w-100" onclick="comprar('Xbox Series X')">
 
               Comprar
 

@@ -71,3 +71,42 @@ transportadora-gdm/
 │   └── aula2-kanban.png
 |
 └── README.md
+
+
+# Melhorias Implementadas
+
+1. Navegação mais clara
+* Adição de botões de navegação entre a Loja e o Painel da Transportadora.
+
+2. Acessibilidade básica
+* Inclusão de texto alternativo em todas as imagens dos produtos.
+* Associação dos labels aos campos do formulário.
+
+3. Mensagens de validação mais claras
+* Campos obrigatórios exibem mensagens objetivas para orientar o usuário.
+
+4. Feedback visual de erro e sucesso
+* Campos inválidos recebem destaque vermelho.
+* Campos válidos recebem destaque verde.
+* Mensagens de sucesso e erro são exibidas abaixo do formulário.
+
+Padrão de nomes
+
+* Arquivos em letras minúsculas.
+* Funções JavaScript em camelCase.
+* Classes CSS em kebab-case.
+
+
+Padrão visual
+
+* Utilização do Bootstrap.
+* Espaçamento consistente entre componentes.
+* Botões padronizados em todo o sistema.
+
+
+Padrão de validação e mensagens
+
+* Campos obrigatórios: "Campo obrigatório".
+* Mensagens de erro exibidas abaixo do formulário.
+* Mensagem de sucesso: "Pedido realizado com sucesso!".
+
