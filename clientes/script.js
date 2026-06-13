@@ -1,4 +1,5 @@
 // COMPRA DE PRODUTOS
+
 function comprar(produto) {
 
   localStorage.setItem(
@@ -10,7 +11,8 @@ function comprar(produto) {
     "compra.html";
 }
 
-// CARREGA PRODUTO NA COMPRA
+// CARREGA PRODUTO
+
 const campoProduto =
   document.getElementById("produto");
 
@@ -20,7 +22,8 @@ if (campoProduto) {
     localStorage.getItem("produtoSelecionado") || "";
 }
 
-// FORMULÁRIO DE COMPRA
+// FORMULÁRIO
+
 const form =
   document.getElementById("formCompra");
 
@@ -32,6 +35,12 @@ if (form) {
 
     const nome =
       document.getElementById("nome");
+
+    const email =
+      document.getElementById("email");
+
+    const senha =
+      document.getElementById("senha");
 
     const telefone =
       document.getElementById("telefone");
@@ -45,110 +54,59 @@ if (form) {
     const mensagem =
       document.getElementById("mensagem");
 
-    // Limpa estilos anteriores
-    nome.classList.remove(
-      "campo-erro",
-      "campo-sucesso"
-    );
-
-    telefone.classList.remove(
-      "campo-erro",
-      "campo-sucesso"
-    );
-
-    endereco.classList.remove(
-      "campo-erro",
-      "campo-sucesso"
-    );
-
     mensagem.innerHTML = "";
 
-
-    // VALIDAÇÃO NOME
-
     if (nome.value.trim() === "") {
-
-      nome.classList.add(
-        "campo-erro"
-      );
 
       mensagem.innerHTML =
         '<p class="mensagem-erro">Campo Nome é obrigatório.</p>';
 
-      nome.focus();
+      return;
+    }
+
+    if (email.value.trim() === "") {
+
+      mensagem.innerHTML =
+        '<p class="mensagem-erro">Campo E-mail é obrigatório.</p>';
 
       return;
     }
 
+    if (senha.value.trim() === "") {
 
-    // VALIDAÇÃO TELEFONE
+      mensagem.innerHTML =
+        '<p class="mensagem-erro">Campo Senha é obrigatório.</p>';
+
+      return;
+    }
 
     if (telefone.value.trim() === "") {
-
-      telefone.classList.add(
-        "campo-erro"
-      );
 
       mensagem.innerHTML =
         '<p class="mensagem-erro">Campo Telefone é obrigatório.</p>';
 
-      telefone.focus();
-
       return;
     }
 
-
-  
-    // VALIDAÇÃO ENDEREÇO
-  
-
     if (endereco.value.trim() === "") {
-
-      endereco.classList.add(
-        "campo-erro"
-      );
 
       mensagem.innerHTML =
         '<p class="mensagem-erro">Campo Endereço é obrigatório.</p>';
 
-      endereco.focus();
-
       return;
     }
-
-  
-    // CAMPOS VÁLIDOS
-
-    nome.classList.add(
-      "campo-sucesso"
-    );
-
-    telefone.classList.add(
-      "campo-sucesso"
-    );
-
-    endereco.classList.add(
-      "campo-sucesso"
-    );
-
-
-    // OBJETO PEDIDO
 
     const pedido = {
 
       nome: nome.value,
-
+      email: email.value,
+      senha: senha.value,
       telefone: telefone.value,
-
       endereco: endereco.value,
-
       produto: produto.value,
-
       status: "Pendente"
+
     };
-
-
-    // SALVA PEDIDO
 
     let pedidos =
       JSON.parse(
@@ -162,15 +120,9 @@ if (form) {
       JSON.stringify(pedidos)
     );
 
-  
-    // MENSAGEM DE SUCESSO
-
     mensagem.innerHTML =
       '<p class="mensagem-sucesso">Pedido realizado com sucesso!</p>';
 
-
-    // REDIRECIONA
-  
     setTimeout(() => {
 
       window.location.href =
@@ -183,6 +135,7 @@ if (form) {
 }
 
 // DASHBOARD
+
 function atualizarDashboard() {
 
   const pedidos =
@@ -196,20 +149,14 @@ function atualizarDashboard() {
 
   pedidos.forEach(pedido => {
 
-    if (pedido.status === "Em rota") {
-
+    if (pedido.status === "Em rota")
       rota++;
-    }
 
-    if (pedido.status === "Pendente") {
-
+    if (pedido.status === "Pendente")
       pendente++;
-    }
 
-    if (pedido.status === "Entregue") {
-
+    if (pedido.status === "Entregue")
       entregue++;
-    }
 
   });
 
@@ -223,18 +170,90 @@ function atualizarDashboard() {
 
     document.getElementById("entregue").innerText =
       entregue;
-
   }
 
 }
 
 atualizarDashboard();
 
-// PESQUISA DE PRODUTOS
+// LISTA PEDIDOS CLIENTE
+
+function carregarPedidosCliente() {
+
+  const lista =
+    document.getElementById(
+      "listaPedidosCliente"
+    );
+
+  if (!lista) return;
+
+  const pedidos =
+    JSON.parse(
+      localStorage.getItem("pedidos")
+    ) || [];
+
+  lista.innerHTML = "";
+
+  pedidos.forEach((pedido, index) => {
+
+    lista.innerHTML += `
+
+      <div class="card mt-3 p-3">
+
+        <h5>${pedido.produto}</h5>
+
+        <p><strong>Cliente:</strong> ${pedido.nome}</p>
+
+        <p><strong>Status:</strong> ${pedido.status}</p>
+
+        <button
+          class="btn btn-danger"
+          onclick="excluirPedidoCliente(${index})">
+
+          Excluir Pedido
+
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+function excluirPedidoCliente(index) {
+
+  if (confirm("Deseja excluir este pedido?")) {
+
+    let pedidos =
+      JSON.parse(
+        localStorage.getItem("pedidos")
+      ) || [];
+
+    pedidos.splice(index, 1);
+
+    localStorage.setItem(
+      "pedidos",
+      JSON.stringify(pedidos)
+    );
+
+    carregarPedidosCliente();
+
+    atualizarDashboard();
+  }
+
+}
+
+carregarPedidosCliente();
+
+// PESQUISA
+
 function filtrarProdutos() {
 
   const pesquisa =
-    document.getElementById("pesquisa")
+    document
+      .getElementById("pesquisa")
       .value
       .toLowerCase();
 
@@ -246,17 +265,13 @@ function filtrarProdutos() {
     const nomeProduto =
       produto.innerText.toLowerCase();
 
-    if (
-      nomeProduto.includes(pesquisa)
-    ) {
+    if (nomeProduto.includes(pesquisa)) {
 
-      produto.style.display =
-        "block";
+      produto.style.display = "block";
 
     } else {
 
-      produto.style.display =
-        "none";
+      produto.style.display = "none";
 
     }
 

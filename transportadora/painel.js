@@ -1,8 +1,12 @@
 const pedidos =
-  JSON.parse(localStorage.getItem("pedidos")) || [];
+  JSON.parse(
+    localStorage.getItem("pedidos")
+  ) || [];
 
 const lista =
-  document.getElementById("listaPedidos");
+  document.getElementById(
+    "listaPedidos"
+  );
 
 function renderizarPedidos() {
 
@@ -26,18 +30,15 @@ function renderizarPedidos() {
             class="form-select"
             onchange="alterarStatus(${index}, this.value)">
 
-            <option
-              ${pedido.status === "Pendente" ? "selected" : ""}>
+            <option ${pedido.status === "Pendente" ? "selected" : ""}>
               Pendente
             </option>
 
-            <option
-              ${pedido.status === "Em rota" ? "selected" : ""}>
+            <option ${pedido.status === "Em rota" ? "selected" : ""}>
               Em rota
             </option>
 
-            <option
-              ${pedido.status === "Entregue" ? "selected" : ""}>
+            <option ${pedido.status === "Entregue" ? "selected" : ""}>
               Entregue
             </option>
 
@@ -45,19 +46,57 @@ function renderizarPedidos() {
 
         </td>
 
+        <td>
+
+          <button
+            class="btn btn-danger btn-sm"
+            onclick="excluirPedido(${index})">
+
+            Excluir
+
+          </button>
+
+        </td>
+
       </tr>
+
     `;
+
   });
+
 }
 
 function alterarStatus(index, novoStatus) {
 
-  pedidos[index].status = novoStatus;
+  pedidos[index].status =
+    novoStatus;
 
   localStorage.setItem(
     "pedidos",
     JSON.stringify(pedidos)
   );
+
+}
+
+function excluirPedido(index) {
+
+  if (
+    confirm(
+      "Deseja realmente excluir este pedido?"
+    )
+  ) {
+
+    pedidos.splice(index, 1);
+
+    localStorage.setItem(
+      "pedidos",
+      JSON.stringify(pedidos)
+    );
+
+    renderizarPedidos();
+
+  }
+
 }
 
 renderizarPedidos();

@@ -5,21 +5,21 @@ Marlon Mendes Mazarin
 
 # Transportadora GDM
 
-Projeto desenvolvido durante as aulas, onde a atualização para a atividade 4 foi melhorado a estrutura, e feito um quadro kanban de tarefas.
+Projeto desenvolvido durante as aulas da disciplina de Desenvolvimento de Sistemas, simulando um sistema de compras e gerenciamento de entregas para uma transportadora. O sistema permite que clientes realizem pedidos e acompanhem o status das entregas, enquanto a transportadora gerencia os pedidos através de um painel administrativo
 
 
 # Objetivo
 
 Desenvolver um protótipo de sistema de transportadora com:
 
-- área do cliente;
-- dashboard de entregas;
-- pesquisa de produtos;
-- compra de produtos;
-- envio de pedidos para a transportadora;
+- área do cliente.
+- dashboard de entregas.
+- pesquisa de produtos.
+- compra de produtos.
+- envio de pedidos para a transportadora.
 - atualização de status das entregas.
 - organização de tarefas utilizando Kanban.
-
+- Documentação do projeto contendo checklist e registro de decisões.
 
 # Tecnologias Utilizadas
 
@@ -34,18 +34,18 @@ Desenvolver um protótipo de sistema de transportadora com:
 
 Área do Cliente
 
-- Visualização de produtos
-- Pesquisa de produtos
-- Dashboard de entregas
-- Compra de produtos
-- Cadastro de cliente
+- Visualização de produtos.
+- Pesquisa de produtos.
+- Dashboard de entregas.
+- Compra de produtos.
+- Cadastro de cliente.
 
 
 Área da Transportadora
 
-- Visualização de pedidos
-- Atualização de status: Pendente, Em rota e Entregue
-
+- Visualização de pedidos.
+- Atualização de status: Pendente, Em rota e Entregue.
+- exclusão de pedido.
 
 # Estrutura do Projeto
 
@@ -64,49 +64,67 @@ transportadora-gdm/
 │   └── painel.js
 │
 ├── docs/
-│   └── plano-execucao-8h.md
 │
 ├── evidencias/
-│   ├── aula1-kanban.png
-│   └── aula2-kanban.png
 |
-└── README.md
+└── README
 
 
-# Melhorias Implementadas
+# Melhorias Implementadas na atv5
 
 1. Navegação mais clara
-* Adição de botões de navegação entre a Loja e o Painel da Transportadora.
+- Adição de botões de navegação entre a Loja e o Painel da Transportadora.
 
 2. Acessibilidade básica
-* Inclusão de texto alternativo em todas as imagens dos produtos.
-* Associação dos labels aos campos do formulário.
+- Inclusão de texto alternativo em todas as imagens dos produtos.
+- Associação dos labels aos campos do formulário.
 
 3. Mensagens de validação mais claras
-* Campos obrigatórios exibem mensagens objetivas para orientar o usuário.
+- Campos obrigatórios exibem mensagens objetivas para orientar o usuário.
 
 4. Feedback visual de erro e sucesso
-* Campos inválidos recebem destaque vermelho.
-* Campos válidos recebem destaque verde.
-* Mensagens de sucesso e erro são exibidas abaixo do formulário.
+- Campos inválidos recebem destaque vermelho.
+- Campos válidos recebem destaque verde.
+- Mensagens de sucesso e erro são exibidas abaixo do formulário.
 
 Padrão de nomes
 
-* Arquivos em letras minúsculas.
-* Funções JavaScript em camelCase.
-* Classes CSS em kebab-case.
+- Arquivos em letras minúsculas.
+- Funções JavaScript em camelCase.
+- Classes CSS em kebab-case.
 
 
 Padrão visual
 
-* Utilização do Bootstrap.
-* Espaçamento consistente entre componentes.
-* Botões padronizados em todo o sistema.
+- Utilização do Bootstrap.
+- Espaçamento consistente entre componentes.
+- Botões padronizados em todo o sistema.
 
 
 Padrão de validação e mensagens
 
-* Campos obrigatórios: "Campo obrigatório".
-* Mensagens de erro exibidas abaixo do formulário.
-* Mensagem de sucesso: "Pedido realizado com sucesso!".
+- Campos obrigatórios: "Campo obrigatório".
+- Mensagens de erro exibidas abaixo do formulário.
+- Mensagem de sucesso: "Pedido realizado com sucesso!".
 
+
+# Melhorias Implementadas na atv6
+
+Para a atualização da SA06 foram realizadas melhorias utilizando LocalStorage para ampliar as funcionalidades do sistema.
+
+# Melhorias Realizadas
+
+- Foram adicionados os campos de E-mail e Senha ao formulário de compra, ambos obrigatórios para a realização do pedido.
+
+- No Painel da Transportadora foi adicionada a funcionalidade de excluir pedidos armazenados no LocalStorage.
+
+- Na página principal (Loja) foi adicionada uma área para visualização dos pedidos realizados, permitindo também a exclusão dos pedidos salvos no LocalStorage.
+
+- O armazenamento local foi atualizado para registrar as seguintes informações:
+  - Nome;
+  - E-mail;
+  - Senha;
+  - Telefone;
+  - Endereço;
+  - Produto;
+  - Status da entrega.
